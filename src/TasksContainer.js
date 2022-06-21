@@ -1,11 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import TasksList from "./TasksList";
 const TasksContainer = () => {
+  const [tasks, setTasks] = useState([]);
+
   return (
-    <div>
-      <h1>Tasks container</h1>
-      <TasksList />
-    </div>
+    <div>{tasks.length === 0 ? <h2>No tasks found</h2> : <TasksList />}</div>
   );
 };
 
