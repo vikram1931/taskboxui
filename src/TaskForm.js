@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-const TaskForm = () => {
+const TaskForm = (props) => {
+  const { formSubmit } = props;
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState(false);
   const [id, setId] = useState(uuidv4());
@@ -19,7 +20,8 @@ const TaskForm = () => {
       title: title,
       status: status,
     };
-    console.log(formData);
+    //  console.log(formData);
+    formSubmit(formData);
   };
   return (
     <div>
