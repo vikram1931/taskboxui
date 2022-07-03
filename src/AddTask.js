@@ -1,9 +1,10 @@
 import React from "react";
-
+import TaskForm from "./TaskForm";
 const AddTask = () => {
   return (
     <div>
-      <h1> add task component</h1>
+      <h2>Add Task</h2>
+      <TaskForm />
     </div>
   );
 };
