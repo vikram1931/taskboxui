@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-
+import { v4 as uuidv4 } from "uuid";
 const TaskForm = () => {
-  const { title, setTitle } = useState("");
-  const { status, setStatus } = useState(false);
+  const [title, setTitle] = useState("");
+  const [status, setStatus] = useState(false);
+  const [id, setId] = useState(uuidv4());
   const handleTitleChange = (e) => {
     setTitle(e.target.value);
   };
@@ -13,6 +14,12 @@ const TaskForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const formData = {
+      id: id,
+      title: title,
+      status: status,
+    };
+    console.log(formData);
   };
   return (
     <div>
@@ -28,3 +35,6 @@ const TaskForm = () => {
 };
 
 export default TaskForm;
+//installed UUID package to create a unique id for each task we generate
+
+//npm install uuid
