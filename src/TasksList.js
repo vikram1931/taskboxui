@@ -1,11 +1,24 @@
 import React from "react";
 
-const TasksList = () => {
+const TasksList = (props) => {
+  const { tasks } = props;
   return (
     <div>
-      <h1> Tasks List</h1>
+      {tasks.length === 0 ? (
+        <>
+          {" "}
+          <h2>No tasks found</h2> <p>Add your first task</p>
+        </>
+      ) : (
+        <h2>task item to be displayed</h2>
+      )}
     </div>
   );
 };
 
 export default TasksList;
+// when the user clicks on the submit button , we need to send that particular data to the server
+//within the request body, we use post method and use url
+
+//when we send the request as an object, the server will insert the data in to the database and the
+//database will send the information back to the server

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import TasksList from "./TasksList";
+import AddTask from "./AddTask";
 const TasksContainer = () => {
   const [tasks, setTasks] = useState([]);
 
@@ -15,12 +16,16 @@ const TasksContainer = () => {
         setTasks(result);
       })
       .catch((error) => {
-        console.log(error.message);
+        //err object has property called as 'message' just like the response object has property called as 'data'
+        alert(error.message);
       });
   }, []);
 
   return (
-    <div>{tasks.length === 0 ? <h2>No tasks found</h2> : <TasksList />}</div>
+    <>
+      <TasksList tasks={tasks} />
+      <AddTask />
+    </>
   );
 };
 
