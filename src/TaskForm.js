@@ -1,10 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
 const TaskForm = (props) => {
-  const { formSubmit } = props;
+  const { formSubmit, isSaved, toggleIsSaved } = props;
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState(false);
   const [id, setId] = useState(uuidv4());
+
+  useEffect(() => {
+    // console.log("is saved", isSaved);
+    if (isSaved) {
+      setId(uuidv4());
+      setTitle("");
+      setStatus(false);
+      toggleIsSaved();
+    }
+  }, [isSaved]);
+
   const handleTitleChange = (e) => {
     setTitle(e.target.value);
   };

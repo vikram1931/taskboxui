@@ -1,8 +1,10 @@
 import axios from "axios";
-import React from "react";
+import React, { useState } from "react";
 import TaskForm from "./TaskForm";
 const AddTask = (props) => {
   const { addItem } = props;
+  const [isSaved, setIsSaved] = useState(false);
+
   const formSubmit = (task) => {
     // console.log("form submit ", task);
     axios
@@ -12,6 +14,7 @@ const AddTask = (props) => {
         // console.log(result);
 
         addItem(result);
+        setIsSaved(true);
       })
       .catch((err) => {
         alert(err.message);
@@ -19,10 +22,19 @@ const AddTask = (props) => {
 
     //for the axios post method, first argument is url and the second argument is object
   };
+
+  const toggleIsSaved = () => {
+    setIsSaved(false);
+  };
+
   return (
     <div>
       <h2>Add Task</h2>
-      <TaskForm formSubmit={formSubmit} />
+      <TaskForm
+        formSubmit={formSubmit}
+        isSaved={isSaved}
+        toggleIsSaved={toggleIsSaved}
+      />
     </div>
   );
 };
