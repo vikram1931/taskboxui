@@ -5,6 +5,10 @@ import AddTask from "./AddTask";
 const TasksContainer = () => {
   const [tasks, setTasks] = useState([]);
 
+  const addItem = (task) => {
+    setTasks([...tasks, task]);
+  };
+
   useEffect(() => {
     axios
       .get("http://localhost:3033/api/tasks")
@@ -24,7 +28,7 @@ const TasksContainer = () => {
   return (
     <>
       <TasksList tasks={tasks} />
-      <AddTask />
+      <AddTask addItem={addItem} />
     </>
   );
 };

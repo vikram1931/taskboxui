@@ -10,7 +10,7 @@ const TasksList = (props) => {
           <h2>No tasks found</h2> <p>Add your first task</p>
         </>
       ) : (
-        <h2>task item to be displayed</h2>
+        <h2>My Tasks -{tasks.length}</h2>
       )}
     </div>
   );

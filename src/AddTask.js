@@ -1,14 +1,17 @@
 import axios from "axios";
 import React from "react";
 import TaskForm from "./TaskForm";
-const AddTask = () => {
+const AddTask = (props) => {
+  const { addItem } = props;
   const formSubmit = (task) => {
     // console.log("form submit ", task);
     axios
       .post("http://localhost:3033/api/tasks", task)
       .then((response) => {
         const result = response.data;
-        console.log(result);
+        // console.log(result);
+
+        addItem(result);
       })
       .catch((err) => {
         alert(err.message);
