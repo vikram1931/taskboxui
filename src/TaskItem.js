@@ -1,0 +1,36 @@
+import React from "react";
+import axios from "axios";
+const TaskItem = (props) => {
+  const { id, title, status } = props;
+
+  const handleRemove = (id) => {
+    //console.log("handle remove", id);
+
+    const confirmRemove = window.confirm("Are you sure");
+    if (confirmRemove) {
+      axios
+        .delete(`http://localhost:3033/api/tasks/${id}`)
+        .then((response) => {
+          const result = response.data;
+          console.log(result);
+        })
+        .catch((error) => {
+          alert(error.message);
+        });
+    }
+  };
+  return (
+    <div>
+      <h2>{title}</h2>
+      <button
+        onClick={() => {
+          handleRemove(id);
+        }}
+      >
+        Remove
+      </button>
+    </div>
+  );
+};
+
+export default TaskItem;
