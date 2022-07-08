@@ -1,7 +1,7 @@
 import React from "react";
 import axios from "axios";
 const TaskItem = (props) => {
-  const { id, title, status } = props;
+  const { id, title, status, removeItem } = props;
 
   const handleRemove = (id) => {
     //console.log("handle remove", id);
@@ -18,6 +18,7 @@ const TaskItem = (props) => {
           alert(error.message);
         });
     }
+    removeItem(id);
   };
   return (
     <div>

@@ -1,7 +1,7 @@
 import React from "react";
 import TaskItem from "./TaskItem";
 const TasksList = (props) => {
-  const { tasks } = props;
+  const { tasks, removeItem } = props;
   return (
     <div>
       {tasks.length === 0 ? (
@@ -14,7 +14,7 @@ const TasksList = (props) => {
           <h2>My Tasks -{tasks.length}</h2>
 
           {tasks.map((task) => {
-            return <TaskItem key={task.id} {...task} />;
+            return <TaskItem key={task.id} {...task} removeItem={removeItem} />;
           })}
         </>
       )}

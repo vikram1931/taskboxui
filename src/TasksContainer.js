@@ -25,9 +25,16 @@ const TasksContainer = () => {
       });
   }, []);
 
+  const removeItem = (id) => {
+    const result = tasks.filter((task) => {
+      return task.id !== id;
+    });
+    setTasks(result);
+  };
+
   return (
     <>
-      <TasksList tasks={tasks} />
+      <TasksList tasks={tasks} removeItem={removeItem} />
       <AddTask addItem={addItem} />
     </>
   );
