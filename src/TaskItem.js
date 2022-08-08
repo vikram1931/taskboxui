@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import axios from "axios";
 const TaskItem = (props) => {
+  const [toggle, setToggle] = useState(false);
   const { id, title, status, removeItem } = props;
 
   const handleRemove = (id) => {
@@ -20,9 +21,15 @@ const TaskItem = (props) => {
     }
     removeItem(id);
   };
+
+  const handleToggle = () => {
+    const result = !toggle;
+    setToggle(result);
+  };
   return (
     <div>
       <h2>{title}</h2>
+      <button onClick={handleToggle}>edit</button>
       <button
         onClick={() => {
           handleRemove(id);
